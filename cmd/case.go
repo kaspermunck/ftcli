@@ -89,6 +89,9 @@ Examples:
 		if err := client.GetList(ft.EntitySag, q, &sager); err != nil {
 			return err
 		}
+		if Envelope {
+			return encodeJSON(ft.Wrap("CaseSearch", sager))
+		}
 		if caseSearchJSON {
 			return encodeJSON(sager)
 		}
@@ -127,6 +130,9 @@ linked actors, and linked documents expanded inline.`,
 		var sag ft.Sag
 		if err := client.GetEntity(ft.EntitySag, args[0], q, &sag); err != nil {
 			return err
+		}
+		if Envelope {
+			return encodeJSON(ft.Wrap("Case", sag))
 		}
 		if caseDetailJSON {
 			return encodeJSON(sag)

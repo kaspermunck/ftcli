@@ -64,6 +64,9 @@ by Aktørtype.type (e.g. "Person", "Folketingsgruppe", "Udvalg", "Ministertitel"
 		if err := client.GetList(ft.EntityAktor, q, &aktorer); err != nil {
 			return err
 		}
+		if Envelope {
+			return encodeJSON(ft.Wrap("ActorSearch", aktorer))
+		}
 		if actorSearchJSON {
 			return encodeJSON(aktorer)
 		}
@@ -97,6 +100,9 @@ var actorDetailCmd = &cobra.Command{
 		var a ft.Aktor
 		if err := client.GetEntity(ft.EntityAktor, args[0], q, &a); err != nil {
 			return err
+		}
+		if Envelope {
+			return encodeJSON(ft.Wrap("Actor", a))
 		}
 		if actorDetailJSON {
 			return encodeJSON(a)

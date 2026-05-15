@@ -1,3 +1,8 @@
 /ftcli
+dist/
 .env
 .DS_Store
+.claude/MEMORY.md
+.claude/memory/
+.claude/settings.json
+.claude/settings.local.json

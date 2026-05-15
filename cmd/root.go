@@ -6,6 +6,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// Envelope is a persistent flag — when true, every subcommand wraps its JSON
+// output in the shared {source,kind,version,data,fetchedAt} envelope. Each
+// subcommand reads it directly from this package-level variable.
+var Envelope bool
+
 var rootCmd = &cobra.Command{
 	Use:   "ftcli",
 	Short: "CLI for querying Folketingets Open Data API (oda.ft.dk)",
@@ -20,6 +25,10 @@ Commands:
   odata     Generic OData passthrough for any entity set
 
 No authentication required. The API is fully public.`,
+}
+
+func init() {
+	rootCmd.PersistentFlags().BoolVar(&Envelope, "envelope", false, "wrap output in the shared {source,kind,version,data,fetchedAt} envelope (supersedes --json)")
 }
 
 // Execute is the entry point called from main.

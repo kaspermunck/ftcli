@@ -2,10 +2,6 @@
 
 Command-line client for Folketingets Open Data API (https://oda.ft.dk/api/).
 
-Part of a suite alongside [dstcli](https://github.com/kaspermunck/dstcli) (Danmarks
-Statistik) and [virkcli](https://github.com/kaspermunck/virkcli) (Danish CVR /
-VIRK).
-
 The ODA API is an OData v3 endpoint that exposes the data behind every Danish
 parliamentary process: bills, resolutions, voting rounds with individual MP
 votes, meetings, documents, and the actors (MPs, ministers, parties,
@@ -13,17 +9,27 @@ committees) behind them. No authentication is required.
 
 ## Install
 
-```bash
+Via Homebrew (recommended):
+
+```sh
+brew install kaspermunck/tap/ftcli
+```
+
+From source:
+
+```sh
 go install github.com/kaspermunck/ftcli@latest
 ```
 
-or build from source:
+## Claude Code skill
 
-```bash
-git clone https://github.com/kaspermunck/ftcli
-cd ftcli
-go build -o ftcli .
+A [Claude Code](https://claude.com/claude-code) skill ships inside the Homebrew formula. After `brew install`, enable it once with the symlink Homebrew prints in its caveats:
+
+```sh
+mkdir -p ~/.claude/skills && ln -sfn "$(brew --prefix ftcli)/share/ftcli/skill" ~/.claude/skills/ft
 ```
+
+Re-run `brew upgrade ftcli` to update both the binary and the skill atomically.
 
 ## Commands
 

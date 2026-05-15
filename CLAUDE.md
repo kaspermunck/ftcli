@@ -56,5 +56,5 @@ Module path: `github.com/kaspermunck/ftcli`. Requires Go 1.25+ (toolchain).
 
 ## Skill
 
-`~/dev/claude-skills/ftcli/SKILL.md` is the Claude Code skill that exposes this
-CLI to the model. Update both repos when adding subcommands.
+A Claude Code skill exposes this CLI to the model, shipped at
+`.claude/skills/ft/SKILL.md`. See the README for install instructions.

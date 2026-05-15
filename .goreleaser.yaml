@@ -1,0 +1,64 @@
+version: 2
+
+project_name: ftcli
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+    ignore:
+      - goos: windows
+        goarch: arm64
+
+archives:
+  - formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: .claude/skills/ft/SKILL.md
+        dst: skill/SKILL.md
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  github:
+    owner: kaspermunck
+    name: ftcli
+
+brews:
+  - name: ftcli
+    repository:
+      owner: kaspermunck
+      name: homebrew-tap
+      branch: main
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: https://github.com/kaspermunck/ftcli
+    description: "CLI for querying Folketingets Open Data (oda.ft.dk) — cases, MPs, votes, documents"
+    license: MIT
+    install: |
+      bin.install "ftcli"
+      pkgshare.install "skill"
+    caveats: |
+      To enable the Claude Code skill, run once:
+        mkdir -p ~/.claude/skills && ln -sfn #{opt_pkgshare}/skill ~/.claude/skills/ft
+    test: |
+      system "#{bin}/ftcli", "--help"
