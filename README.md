@@ -124,3 +124,17 @@ Every data-returning subcommand supports:
 
 - API metadata: https://oda.ft.dk/api/$metadata
 - Folketinget Åbent Data: https://www.ft.dk/dokumenter/aabne_data
+
+## Acknowledgements
+
+`ftcli` accesses data from [Folketingets Åbent Data](https://www.ft.dk/dokumenter/aabne_data) via the ODA API at `oda.ft.dk`. The data is published by [Folketinget](https://www.ft.dk) (the Danish Parliament).
+
+`ftcli` is an independent open-source tool and is not affiliated with or endorsed by Folketinget.
+
+When publishing work derived from this data, credit the source:
+
+> Kilde: Folketinget / oda.ft.dk
+
+## License
+
+This software is released under the [MIT License](LICENSE). The parliamentary data is published by Folketinget under their open-data terms (see [ft.dk/dokumenter/aabne_data](https://www.ft.dk/dokumenter/aabne_data)).
