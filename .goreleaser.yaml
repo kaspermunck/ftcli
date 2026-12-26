@@ -39,6 +39,8 @@ checksum:
   name_template: checksums.txt
 
 release:
+  # Lets a failed release be run again.
+  replace_existing_artifacts: true
   github:
     owner: kaspermunck
     name: ftcli
@@ -49,8 +51,9 @@ brews:
       owner: kaspermunck
       name: homebrew-tap
       branch: main
-      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     directory: Formula
+    # The release workflow pushes the formula, with retries.
+    skip_upload: true
     homepage: https://github.com/kaspermunck/ftcli
     description: "CLI for querying Folketingets Open Data (oda.ft.dk) — cases, MPs, votes, documents"
     license: MIT

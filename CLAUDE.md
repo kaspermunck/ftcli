@@ -59,6 +59,12 @@ Module path: `github.com/kaspermunck/ftcli`. Requires Go 1.25+ (toolchain).
 A Claude Code skill exposes this CLI to the model, shipped at
 `.claude/skills/ft/SKILL.md`. See the README for install instructions.
 
+## Releasing
+
+To publish a version, change the number in `VERSION` and merge it to `main`. The release workflow
+tests, tags, publishes the binaries and updates the Homebrew formula. Don't create tags or GitHub
+releases by hand. If the run fails, re-run its failed jobs. Never reuse a published number.
+
 ## This repository is public
 
 `ftcli` is a standalone tool. Nothing personal or private may enter code, comments, tests, docs,
